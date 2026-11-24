@@ -180,7 +180,7 @@ void setMotionState()//fonction qui permet de sélectioner les vitesses du robot
   }
 }
 
-void keyEventHandle()
+void keyEventHandle()//inutile
 {
   if (key_value != '\0')//vérification qu'une touche a été 
   {
@@ -338,14 +338,14 @@ void setup()
 }
 void loop()
 {
-  getKeyValue();//récupères les commandes
-  getBluetoothData();//récupère les données bluetooth
-  keyEventHandle();//traite les commandes
+  getKeyValue();//récupères les commandes                inutile
+  getBluetoothData();//récupère les données bluetooth    inutile
+  keyEventHandle();//traite les commandes                inutile
   getDistance();//mesure la distance
   voltageMeasure();//Mesure de la tension
   setMotionState();//définit les vitesses du robot
   functionMode();//appel de cette fonction
-  checkObstacle();//vérification de présence d'obstacle
+  checkObstacle();//vérification de présence d'obstacle  inutile 
   rgb.blink(100);//clignotement des LED toutes les 100ms
   static unsigned long print_time;// variable qui est initialisé une seule fois
   if (millis() - print_time > 100)//toutes les 100 ms
