@@ -46,7 +46,7 @@ void setMotionState()//fonction qui permet de sélectioner les vitesses du robot
 {
   switch (motion_mode)
   {
-  case FORWARD://Déplacement vers l'avant     utile 
+  case FORWARD://Déplacement vers l'avant     inutile 
     switch (function_mode)
     {
     case FOLLOW://première variante pour suivre   
@@ -70,7 +70,7 @@ void setMotionState()//fonction qui permet de sélectioner les vitesses du robot
       break;
     }
     break;
-  case BACKWARD://déplacement arrière      utile 
+  case BACKWARD://déplacement arrière      inutile 
     switch (function_mode)
     {
     case FOLLOW:
