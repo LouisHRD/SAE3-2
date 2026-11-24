@@ -5,12 +5,12 @@
  * @LastEditTime: 2019-10-11 16:39:57
  * @LastEditors: Please set LastEditors
  */
-#include <Arduino.h>// Bibliothèque principale Arduino.
-#include "PinChangeInt.h"//Gestion interruptions sur changement d'état des broches
-#include "Pins.h"//Définition des différentes broches utilisées
+#include <Arduino.h>// Bibliothèque principale Arduino.                                  utile 
+#include "PinChangeInt.h"//Gestion interruptions sur changement d'état des broches       utile 
+#include "Pins.h"//Définition des différentes broches utilisées                          utile 
 #include "mode.h"//Définition des différents modes utilisés                              simplification
 #include "Command.h"//Gestion des commandes                                              inutile
-#include "BalanceCar.h"//Gestion des moteurs et de l'équilibrage
+#include "BalanceCar.h"//Gestion des moteurs et de l'équilibrage                         utile 
 #include "Rgb.h"//Gestion des LED RGB                                                    inutile
 #include "Ultrasonic.h"//Gestion du capteur ultrason                                     inutile
 #include "voltage.h"//Gestion de la mesure de la tension
