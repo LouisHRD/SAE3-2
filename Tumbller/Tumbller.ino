@@ -8,11 +8,11 @@
 #include <Arduino.h>// Bibliothèque principale Arduino.
 #include "PinChangeInt.h"//Gestion interruptions sur changement d'état des broches
 #include "Pins.h"//Définition des différentes broches utilisées
-#include "mode.h"//Définition des différents modes utilisés
-#include "Command.h"//Gestion des commandes
+#include "mode.h"//Définition des différents modes utilisés                              simplification
+#include "Command.h"//Gestion des commandes                                              inutile
 #include "BalanceCar.h"//Gestion des moteurs et de l'équilibrage
-#include "Rgb.h"//Gestion des LED RGB.
-#include "Ultrasonic.h"//Gestion du capteur ultrason
+#include "Rgb.h"//Gestion des LED RGB                                                    inutile
+#include "Ultrasonic.h"//Gestion du capteur ultrason                                     inutile
 #include "voltage.h"//Gestion de la mesure de la tension
 
 unsigned long start_prev_time = 0;
@@ -24,15 +24,15 @@ void functionMode()//fonction qui permet de sélectionner le comportement du rob
   {
   case IDLE://Mode inactif
     break;
-  case IRREMOTE://mode de commande infrarouge
+  case IRREMOTE://mode de commande infrarouge      inutile
     break;
-  case OBSTACLE:
+  case OBSTACLE://                                 inutile
     obstacleAvoidanceMode();//fonction pour éviter les obstacle
     break;
   case FOLLOW:
     followMode();//première fonction qui permet de suivre
     break;
-  case BLUETOOTH://mode de commande Bluetooth
+  case BLUETOOTH://mode de commande Bluetooth      inutile
     break;
   case FOLLOW2:
     followMode2();//deuxième fonction qui permet de suivre 
@@ -57,10 +57,10 @@ void setMotionState()//fonction qui permet de sélectioner les vitesses du robot
       setting_car_speed = 20;
       setting_turn_speed = 0;
       break;
-    case BLUETOOTH:
+    case BLUETOOTH://            inutile
       setting_car_speed = 80;
       break;
-    case IRREMOTE:
+    case IRREMOTE://            inutile
       setting_car_speed = 80;
       setting_turn_speed = 0;
       break;
@@ -81,7 +81,7 @@ void setMotionState()//fonction qui permet de sélectioner les vitesses du robot
       setting_car_speed = -20;
       setting_turn_speed = 0;
       break;
-    case BLUETOOTH:
+    case BLUETOOTH://
       setting_car_speed = -80;
       break;
     case IRREMOTE:
