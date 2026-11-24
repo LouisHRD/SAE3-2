@@ -13,7 +13,7 @@
 #include "BalanceCar.h"//Gestion des moteurs et de l'équilibrage                         utile 
 #include "Rgb.h"//Gestion des LED RGB                                                    inutile
 #include "Ultrasonic.h"//Gestion du capteur ultrason                                     inutile
-#include "voltage.h"//Gestion de la mesure de la tension
+#include "voltage.h"//Gestion de la mesure de la tension                                 utile 
 
 unsigned long start_prev_time = 0;
 boolean carInitialize_en = true;
@@ -22,9 +22,9 @@ void functionMode()//fonction qui permet de sélectionner le comportement du rob
 {
   switch (function_mode)
   {
-  case IDLE://Mode inactif
+  case IDLE://Mode inactif                         utile 
     break;
-  case IRREMOTE://mode de commande infrarouge      inutile
+  case IRREMOTE://mode de commande infrarouge      utile
     break;
   case OBSTACLE://                                 inutile
     obstacleAvoidanceMode();//fonction pour éviter les obstacle
@@ -32,9 +32,9 @@ void functionMode()//fonction qui permet de sélectionner le comportement du rob
   case FOLLOW:
     followMode();//première fonction qui permet de suivre
     break;
-  case BLUETOOTH://mode de commande Bluetooth      inutile
+  case BLUETOOTH://mode de commande Bluetooth      utile
     break;
-  case FOLLOW2:
+  case FOLLOW2://                                  utile 
     followMode2();//deuxième fonction qui permet de suivre 
     break;
   default://mode par défaut si aucaun mode ne correspond
@@ -46,10 +46,10 @@ void setMotionState()//fonction qui permet de sélectioner les vitesses du robot
 {
   switch (motion_mode)
   {
-  case FORWARD://Déplacement vers l'avant
+  case FORWARD://Déplacement vers l'avant     utile 
     switch (function_mode)
     {
-    case FOLLOW://première variante pour suivre
+    case FOLLOW://première variante pour suivre   
       setting_car_speed = 20;//vitesse de recul ou d'avance 
       setting_turn_speed = 0;//vitesse de rotation
       break;
@@ -57,10 +57,10 @@ void setMotionState()//fonction qui permet de sélectioner les vitesses du robot
       setting_car_speed = 20;
       setting_turn_speed = 0;
       break;
-    case BLUETOOTH://            inutile
+    case BLUETOOTH://                            
       setting_car_speed = 80;
       break;
-    case IRREMOTE://            inutile
+    case IRREMOTE://                             
       setting_car_speed = 80;
       setting_turn_speed = 0;
       break;
@@ -70,7 +70,7 @@ void setMotionState()//fonction qui permet de sélectioner les vitesses du robot
       break;
     }
     break;
-  case BACKWARD://déplacement arrière
+  case BACKWARD://déplacement arrière      utile 
     switch (function_mode)
     {
     case FOLLOW:
