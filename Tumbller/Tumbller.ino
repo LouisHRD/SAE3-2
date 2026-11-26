@@ -10,6 +10,8 @@
 #include "Pins.h"//Définition des différentes broches utilisées                          utile 
 #include "mode.h"//Définition des différents modes utilisés                              simplification
 #include "BalanceCar.h"//Gestion des moteurs et de l'équilibrage                         utile 
+#include "Rgb.h"//Gestion des LED RGB.                                                   inutile 
+#include "Ultrasonic.h"//Gestion du capteur ultrason                                     inutile
 #include "voltage.h"//Gestion de la mesure de la tension                                 utile 
 
 unsigned long start_prev_time = 0;
