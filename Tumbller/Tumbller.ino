@@ -338,6 +338,9 @@ void setup()
 void loop()
 {
   getDistance();//mesure la distance
+  getBluetoothData();//récupère les données bluetooth
+  keyEventHandle();//traite les commandes
+  getDistance();//mesure la distance
   voltageMeasure();//Mesure de la tension
   setMotionState();//définit les vitesses du robot
   functionMode();//appel de cette fonction
