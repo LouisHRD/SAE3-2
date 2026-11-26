@@ -9,7 +9,6 @@
 #include "PinChangeInt.h"//Gestion interruptions sur changement d'état des broches       utile 
 #include "Pins.h"//Définition des différentes broches utilisées                          utile 
 #include "mode.h"//Définition des différents modes utilisés                              simplification
-#include "Command.h"//Gestion des commandes                                              inutile
 #include "BalanceCar.h"//Gestion des moteurs et de l'équilibrage                         utile 
 #include "voltage.h"//Gestion de la mesure de la tension                                 utile 
 
