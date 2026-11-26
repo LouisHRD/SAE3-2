@@ -11,8 +11,6 @@
 #include "mode.h"//Définition des différents modes utilisés                              simplification
 #include "Command.h"//Gestion des commandes                                              inutile
 #include "BalanceCar.h"//Gestion des moteurs et de l'équilibrage                         utile 
-#include "Rgb.h"//Gestion des LED RGB                                                    inutile
-#include "Ultrasonic.h"//Gestion du capteur ultrason                                     inutile
 #include "voltage.h"//Gestion de la mesure de la tension                                 utile 
 
 unsigned long start_prev_time = 0;
@@ -338,9 +336,6 @@ void setup()
 }
 void loop()
 {
-  getKeyValue();//récupères les commandes                inutile
-  getBluetoothData();//récupère les données bluetooth    inutile
-  keyEventHandle();//traite les commandes                inutile
   getDistance();//mesure la distance
   voltageMeasure();//Mesure de la tension
   setMotionState();//définit les vitesses du robot
