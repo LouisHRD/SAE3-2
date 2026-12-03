@@ -16,6 +16,7 @@
 
 unsigned long start_prev_time = 0;
 boolean carInitialize_en = true;
+bool standup_pending = false; // variable booléenne sur l'état du bouton
 
 void functionMode()//fonction qui permet de sélectionner le comportement du robot
 {
@@ -79,7 +80,7 @@ void keyEventHandle()
       if (millis() - start_prev_time > 500 && kalmanfilter_angle >= balance_angle_min)//
       {
         start_prev_time = millis();//mémorisation du temps passé
-        motion_mode = START;//mode start
+        standup_pending = true;
       }
       motion_mode = START;
       break;
@@ -121,8 +122,10 @@ void loop()
     motion_mode = STOP;
     carStop();
   }
-  if (millis() - start_time == 2000) // Enter the pendulum, the car balances...
+  if (standup_pending && (millis() - start_prev_time >= 2000)) // Enter the pendulum, the car balances...
   {
-    key_value = '1';
+    standup_pending = false;
+    start_prev_time = millis();
+    motion_mode = START;
   }
 }
