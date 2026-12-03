@@ -75,9 +75,6 @@ void keyEventHandle()
 
     switch (key_value)//en fonction de la touche effectue plusieurs actions
     {
-    case 's':
-      motion_mode = STANDBY;//Robot à l'arrêt
-      break;
     case '1':
       if (millis() - start_prev_time > 500 && kalmanfilter_angle >= balance_angle_min)//
       {
@@ -85,10 +82,6 @@ void keyEventHandle()
         motion_mode = START;//mode start
       }
       motion_mode = START;
-      break;
-    case '*'://aucune action
-      break;
-    case '#'://aucune action
       break;
     default://mode de défaut
       break;
