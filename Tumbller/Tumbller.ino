@@ -86,10 +86,6 @@ void keyEventHandle()
       }
       motion_mode = START;
       break;
-    case '*'://aucune action
-      break;
-    case '#'://aucune action
-      break;
     default://mode de défaut
       break;
     }
