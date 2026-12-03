@@ -79,6 +79,8 @@ void keyEventHandle()
     case '1':
       if (millis() - start_prev_time > 500 && kalmanfilter_angle >= balance_angle_min)//
       {
+        car_speed_integral = 0;
+        setting_car_speed = 0;
         start_prev_time = millis();//mémorisation du temps passé
         standup_pending = true;
       }
