@@ -1,5 +1,15 @@
 Code avec Complementary filter : 
-- +-3s pour se relever 
-- +-7s pour se stabiliser 
+- +-4s pour se stabiliser 
 
 Code avec Kalman filter : 
+- +-3s pour ce stabiliser
+
+Pour la stabilisation, le filtre de Kalman est plus rapide mais le robot est moins immobile lors de la stabilisation. 
+                       le filtre Complementaire est plus lent mais sa stabilité est excellente et devient presque immobile. 
+
+Pour le code avec le filtre complémentaire, nous avons changé le paramètre filtre_wc ou plus wc est petit, plus l'angle est lisse 
+(moins de tremblements), mais plus la dérive du gyroscope se corrige lentement. La valeur trouvé est de 1.2. 
+
+Comparaison des deux : 
+
+
