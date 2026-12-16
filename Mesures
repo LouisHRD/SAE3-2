@@ -10,6 +10,33 @@ Pour la stabilisation, le filtre de Kalman est plus rapide mais le robot est moi
 Pour le code avec le filtre complémentaire, nous avons changé le paramètre filtre_wc ou plus wc est petit, plus l'angle est lisse 
 (moins de tremblements), mais plus la dérive du gyroscope se corrige lentement. La valeur trouvé est de 1.2. 
 
-Comparaison des deux : 
+Comparatif : Filtre complémentaire vs Filtre de Kalman
 
+Critère :
+1) Principe de fonctionnement
+2) Complexité mathématique et code
+3) Charge processeur
+4) Gestion du biais gyroscope
+5) Réglage des paramètres
+6) Sensibilité aux vibrations / accélérations
 
+Filtre complémentaire	:
+1) Combine une pondération fixe ($\alpha$ et $1-\alpha$) entre l'intégration du gyroscope et l'angle issu de l'accéléromètre 
+2) Très simple (quelques opérations flottantes par cycle), facile à lire, expliquer et régler.
+3) Très faible ; laisse beaucoup de marge temporelle sur microcontrôleur AVR
+4) Corrigé indirectement par le terme accéléromètre $(1-\alpha) \cdot \theta_{\text{acc}}$ 
+(constante de temps $\tau \approx \frac{\Delta t}{1-\alpha}$).
+5) 1 paramètre principal ($\alpha$, typiquement 0.95 à 0.99).
+6) Sensible si $\alpha$ est trop faible (le bruit accéléro passe dans l'angle) ; traînage si $\alpha$ est trop élevé.
+
+Filtre de Kalman : 
+1) Estime l'état (angle et biais du gyroscope) en deux étapes (prédiction + mise à jour) pondérées dynamiquement par les 
+variances du bruit ($Q$ et $R$).
+2) Plus lourd (matrices de covariance $P$, gain de Kalman $K$, estimation du biais q_bias).
+3) Plus élevée (mais réalisable à 200 Hz pour un filtre passe bas)
+4) Estime et compense explicitement le biais (q_bias) au fil du temps.
+5) Plusieurs paramètres (Q_angle, Q_gyro, R_angle), moins intuitifs à régler sans essais.
+6) Peut mieux filtrer si $Q$ et $R$ sont bien ajustés, mais reste soumis à la physique des capteurs.
+
+Vidéo redressement Kalman : 16/12/2026 14:39
+Vidéo redressement Complementary : 16/12/2026 14:37
